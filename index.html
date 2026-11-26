@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="generator">
+            <div class="intro">
+                <span class="eyebrow">PROFILE BUILDER</span>
+                <h1>Create your profile card</h1>
+                <p>Enter your details below and generate a simple, shareable profile card.</p>
+            </div>
+
+            <form method="POST" action="/">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Arshiya Thaslim" required>
+
+                <label for="bio">Short bio</label>
+                <textarea id="bio" name="bio" rows="4" placeholder="Write a little about yourself..." required></textarea>
+
+                <label for="image_url">Profile image URL</label>
+                <input type="url" id="image_url" name="image_url" placeholder="https://example.com/photo.jpg" required>
+
+                <button type="submit">Generate profile card</button>
+            </form>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+        </section>
+
+        {% if profile %}
+        <section class="result">
+            <span class="eyebrow">GENERATED PROFILE</span>
+            <article class="profile-card">
+                <img src="{{ profile.image_url }}" alt="Profile picture of {{ profile.name }}"
+                     onerror="this.onerror=null; this.src='https://placehold.co/160x160?text=Profile';">
+                <h2>{{ profile.name }}</h2>
+                <p>{{ profile.bio }}</p>
+            </article>
+        </section>
+        {% endif %}
+    </main>
+</body>
+</html>
